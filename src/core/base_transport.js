@@ -1,5 +1,7 @@
 import {EventEmitter} from "../deps/bp_event.js";
 
+const MAX_QUEUE_SIZE = 200;
+
 export class BaseRequest {
     constructor(data) {
         this.data = data;
@@ -21,6 +23,7 @@ export class BaseTransport {
         this.endpoint = endpoint;
         this.eventSource = new EventEmitter();
         this.dataQueue = [];
+        this.maxQueueSize = config.maxQueueSize || MAX_QUEUE_SIZE;
     }
 
     static canTransfer(stream_type) {
