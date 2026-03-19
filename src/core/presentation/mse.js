@@ -65,9 +65,9 @@ export class MSEBuffer {
                 // Log.debug(`buffered: ${this.sourceBuffer.buffered.end(0)}, current ${this.players[0].currentTime}`);
             }
 
-            // cleanup buffer after 100 updates
+            // cleanup buffer after 50 updates (optimized from 100)
             this.updatesToCleanup++;
-            if(this.updatesToCleanup > 100){
+            if(this.updatesToCleanup > 50){
                 this.cleanupBuffer();
                 this.updatesToCleanup = 0;
             }
