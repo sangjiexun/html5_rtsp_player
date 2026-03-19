@@ -151,7 +151,6 @@ export class Remuxer {
 
     mseErrorDecode() {
         if(this.tracks[2]) {
-            console.warn(this.tracks[2].mp4track.type);
             this.mse.buffers[2].destroy();
             delete this.tracks[2];
         }
