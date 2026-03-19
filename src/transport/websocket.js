@@ -65,6 +65,9 @@ export default class WebsocketTransport extends BaseTransport {
                 });
 
                 proxy.set_data_handler((data)=> {
+                    if (this.dataQueue.length >= this.maxQueueSize) {
+                        this.dataQueue.shift();
+                    }
                     this.dataQueue.push(new Uint8Array(data));
                     this.eventSource.dispatchEvent('data');
                 });

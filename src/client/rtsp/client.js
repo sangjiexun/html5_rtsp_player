@@ -505,7 +505,6 @@ export class RTSPClientSM extends StateMachine {
                     params: params,
                     duration: params.duration
                 };
-                console.log(res, this.timeOffset);
                 let session = data.headers.session.split(';')[0];
                 if (!this.sessions[session]) {
                     this.sessions[session] = new RTSPSession(this, session);
@@ -524,7 +523,7 @@ export class RTSPClientSM extends StateMachine {
                 }
             })
         }).catch((e)=>{
-            console.error(e);
+            Log.error(e);
             this.stop();
             this.reset();
         });

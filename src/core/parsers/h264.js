@@ -100,10 +100,6 @@ export class H264Parser {
 
                 let uuid = unit.data.subarray(byte_idx, byte_idx+16);
                 byte_idx+=16;
-                console.log(`PT: ${pay_type}, PS: ${pay_size}, UUID: ${Array.from(uuid).map(function(i) {
-                    return ('0' + i.toString(16)).slice(-2);
-                }).join('')}`);
-                // debugger;
                 break;
             case NALU.EOSEQ:
             case NALU.EOSTR:
@@ -281,7 +277,6 @@ export class H264Parser {
                 let timeScale = decoder.readUInt();
                 let fixedFrameRate = decoder.readBoolean();
                 let frameDuration = timeScale/(2*unitsInTick);
-                console.log(`timescale: ${timeScale}; unitsInTick: ${unitsInTick}; fixedFramerate: ${fixedFrameRate}; avgFrameDuration: ${frameDuration}`);
             }
         }
         return {
